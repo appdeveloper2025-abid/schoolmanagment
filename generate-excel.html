@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate Excel - AIMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Favicon & Icons -->
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/icon-192x192.png">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Theme Color -->
+<meta name="theme-color" content="#4e73df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AIMS">
+
+<!-- Viewport for Mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap"></i> AIMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-student.html"><i class="fas fa-user-plus"></i> Add Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finance.html"><i class="fas fa-chart-line"></i> Finance</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-excel.html">
+                                <i class="fas fa-upload"></i> Upload Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="generate-excel.html">
+                                <i class="fas fa-download"></i> Generate Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="fas fa-download me-2"></i>Excel Data Export</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <a href="upload-excel.html" class="btn btn-outline-secondary me-2">
+                            <i class="fas fa-upload me-1"></i> Upload Excel
+                        </a>
+                        <a href="view-students.html" class="btn btn-primary">
+                            <i class="fas fa-users me-1"></i> View Students
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Export Options -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card shadow mb-4">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-file-export me-2"></i>Export Data to Excel</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="generateForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="exportType" class="form-label">Export Type <span class="text-danger">*</span></label>
+                                            <select class="form-select" id="exportType" name="exportType" required>
+                                                <option value="">Select Export Type</option>
+                                                <option value="students">Students Data</option>
+                                                <option value="finance">Financial Data</option>
+                                                <option value="fees">Fee Reports</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3" id="dateRangeGroup" style="display: none;">
+                                            <label for="dateRange" class="form-label">Date Range</label>
+                                            <select class="form-select" id="dateRange" name="dateRange">
+                                                <option value="all">All Time</option>
+                                                <!-- Options will be populated by JavaScript -->
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3" id="classFilterGroup" style="display: none;">
+                                            <label for="classFilter" class="form-label">Class Filter</label>
+                                            <select class="form-select" id="classFilter" name="classFilter">
+                                                <option value="all">All Classes</option>
+                                                <!-- Class options will be populated by JavaScript -->
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fileFormat" class="form-label">File Format</label>
+                                            <select class="form-select" id="fileFormat" name="fileFormat" required>
+                                                <option value="xlsx">Excel Workbook (.xlsx)</option>
+                                                <option value="csv">CSV Format (.csv)</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="exportDescription" class="form-label">Export Description (Optional)</label>
+                                        <textarea class="form-control" id="exportDescription" name="exportDescription" 
+                                                  rows="2" placeholder="Add a description for this export..."></textarea>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-success btn-lg" id="exportBtn">
+                                            <i class="fas fa-file-excel me-2"></i>Generate Excel File
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Export History -->
+                        <div class="card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-history me-2"></i>Recent Exports</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="exportHistory">
+                                    <div class="text-center text-muted py-4">
+                                        <i class="fas fa-file-export fa-3x mb-3"></i>
+                                        <p>No recent exports found</p>
+                                        <small>Your export history will appear here</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <!-- Export Preview -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-eye me-2"></i>Export Preview</h5>
+                            </div>
+                            <div class="card-body">
+                                <div id="exportPreview">
+                                    <div class="text-center text-muted">
+                                        <i class="fas fa-table fa-2x mb-3"></i>
+                                        <p>Select export type to see preview</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Export Options -->
+                        <div class="card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-bolt me-2"></i>Quick Export</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-outline-primary text-start" onclick="quickExport('students')">
+                                        <i class="fas fa-users me-2"></i> All Students
+                                    </button>
+                                    <button class="btn btn-outline-success text-start" onclick="quickExport('finance')">
+                                        <i class="fas fa-money-bill-wave me-2"></i> Financial Data
+                                    </button>
+                                    <button class="btn btn-outline-info text-start" onclick="quickExport('fees')">
+                                        <i class="fas fa-receipt me-2"></i> Fee Reports
+                                    </button>
+                                    <button class="btn btn-outline-warning text-start" onclick="quickExport('pending')">
+                                        <i class="fas fa-clock me-2"></i> Pending Fees
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Export Statistics -->
+                        <div class="card shadow mt-4">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-chart-bar me-2"></i>Export Statistics</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-6 mb-3">
+                                        <div class="text-primary fw-bold fs-4" id="totalStudentsExport">0</div>
+                                        <small class="text-muted">Total Students</small>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="text-success fw-bold fs-4" id="totalExports">0</div>
+                                        <small class="text-muted">Total Exports</small>
+                                    </div>
+                                </div>
+                                <div class="text-center">
+                                    <small class="text-muted">Last export: <span id="lastExportDate">Never</span></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Samples -->
+                <div class="card shadow mt-4">
+                    <div class="card-header">
+                        <h5 class="card-title mb-0"><i class="fas fa-table me-2"></i>Export Format Samples</h5>
+                    </div>
+                    <div class="card-body">
+                        <ul class="nav nav-tabs" id="sampleTabs" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#studentsSample" type="button">
+                                    Students Data
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#financeSample" type="button">
+                                    Financial Data
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" data-bs-toggle="tab" data-bs-target="#feesSample" type="button">
+                                    Fee Reports
+                                </button>
+                            </li>
+                        </ul>
+
+                        <div class="tab-content mt-3">
+                            <div class="tab-pane fade show active" id="studentsSample">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Student ID</th>
+                                                <th>Name</th>
+                                                <th>Father Name</th>
+                                                <th>Class</th>
+                                                <th>Monthly Fee</th>
+                                                <th>Fees Submitted</th>
+                                                <th>Remaining Fees</th>
+                                                <th>Status</th>
+                                                <th>Join Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>STU240001</td>
+                                                <td>John Doe</td>
+                                                <td>Robert Doe</td>
+                                                <td>Class 5</td>
+                                                <td>2000</td>
+                                                <td>2000</td>
+                                                <td>0</td>
+                                                <td>Paid</td>
+                                                <td>2024-01-15</td>
+                                            </tr>
+                                            <tr>
+                                                <td>STU240002</td>
+                                                <td>Jane Smith</td>
+                                                <td>Michael Smith</td>
+                                                <td>Class 6</td>
+                                                <td>2200</td>
+                                                <td>1000</td>
+                                                <td>1200</td>
+                                                <td>Pending</td>
+                                                <td>2024-01-20</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="financeSample">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Date</th>
+                                                <th>Type</th>
+                                                <th>Description</th>
+                                                <th>Category</th>
+                                                <th>Amount</th>
+                                                <th>Notes</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>2024-01-15</td>
+                                                <td>Income</td>
+                                                <td>Monthly Fees Collection</td>
+                                                <td>Fees</td>
+                                                <td>50000</td>
+                                                <td>January fees collection</td>
+                                            </tr>
+                                            <tr>
+                                                <td>2024-01-18</td>
+                                                <td>Expense</td>
+                                                <td>Teacher Salaries</td>
+                                                <td>Salaries</td>
+                                                <td>35000</td>
+                                                <td>Monthly salary payment</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="tab-pane fade" id="feesSample">
+                                <div class="table-responsive">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th>Student ID</th>
+                                                <th>Name</th>
+                                                <th>Class</th>
+                                                <th>Monthly Fee</th>
+                                                <th>Total Submitted</th>
+                                                <th>Remaining</th>
+                                                <th>Last Payment</th>
+                                                <th>Payment Count</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>STU240001</td>
+                                                <td>John Doe</td>
+                                                <td>Class 5</td>
+                                                <td>2000</td>
+                                                <td>2000</td>
+                                                <td>0</td>
+                                                <td>2024-01-15</td>
+                                                <td>1</td>
+                                            </tr>
+                                            <tr>
+                                                <td>STU240002</td>
+                                                <td>Jane Smith</td>
+                                                <td>Class 6</td>
+                                                <td>2200</td>
+                                                <td>1000</td>
+                                                <td>1200</td>
+                                                <td>2024-01-10</td>
+                                                <td>1</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/excel.js"></script>
+
+    <script>
+        // Quick export function
+        function quickExport(type) {
+            document.getElementById('exportType').value = type;
+            document.getElementById('generateForm').dispatchEvent(new Event('submit'));
+        }
+
+        // Update stats when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            const students = AIMSDB.getStudents();
+            document.getElementById('totalStudentsExport').textContent = students.length;
+            document.getElementById('totalExports').textContent = '0';
+            document.getElementById('lastExportDate').textContent = 'Never';
+        });
+    </script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>

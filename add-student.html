@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student - AIMS</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Favicon & Icons -->
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/icon-192x192.png">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Theme Color -->
+<meta name="theme-color" content="#4e73df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AIMS">
+
+<!-- Viewport for Mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap"></i> AIMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="add-student.html"><i class="fas fa-user-plus"></i> Add
+                            Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="finance.html"><i class="fas fa-chart-line"></i> Finance</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                            data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                            </li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i>
+                                    Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-excel.html">
+                                <i class="fas fa-upload"></i> Upload Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="generate-excel.html">
+                                <i class="fas fa-download"></i> Generate Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div
+                    class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="fas fa-user-plus me-2"></i>Add New Student</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <a href="view-students.html" class="btn btn-outline-secondary me-2">
+                            <i class="fas fa-users me-1"></i> View All Students
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Student Form -->
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card shadow mb-4">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-user-edit me-2"></i>Student Information
+                                </h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="studentForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="name" class="form-label">Student Name <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="name" name="name" required
+                                                placeholder="Enter full name">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="fatherName" class="form-label">Father's Name <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="text" class="form-control" id="fatherName" name="fatherName"
+                                                required placeholder="Enter father's name">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="class" class="form-label">Class <span
+                                                    class="text-danger">*</span></label>
+                                            <select class="form-select" id="class" name="class" required>
+                                                <option value="">Select Class</option>
+                                                <!-- Class options will be populated by JavaScript -->
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="monthlyFee" class="form-label">Monthly Fee (₹) <span
+                                                    class="text-danger">*</span></label>
+                                            <input type="number" class="form-control" id="monthlyFee" name="monthlyFee"
+                                                min="0" step="0.01" required placeholder="0.00">
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="dateOfBirth" class="form-label">Date of Birth</label>
+                                            <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="gender" class="form-label">Gender</label>
+                                            <select class="form-select" id="gender" name="gender">
+                                                <option value="">Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="address" class="form-label">Address</label>
+                                        <textarea class="form-control" id="address" name="address" rows="3"
+                                            placeholder="Enter complete address"></textarea>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="phone" class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="phone" name="phone"
+                                                placeholder="Enter phone number">
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="email" class="form-label">Email Address</label>
+                                            <input type="email" class="form-control" id="email" name="email"
+                                                placeholder="Enter email address">
+                                        </div>
+                                    </div>
+
+                                    <!-- Photo Upload Section -->
+                                    <div class="mb-4">
+                                        <label class="form-label">Student Photo</label>
+                                        <div class="border rounded p-4 text-center" id="uploadArea"
+                                            style="cursor: pointer; border-style: dashed !important;">
+                                            <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-3"></i>
+                                            <h5>Click to upload photo</h5>
+                                            <p class="text-muted">JPG, PNG or GIF (Max 5MB)</p>
+                                            <input type="file" id="photo" name="photo" accept="image/*"
+                                                style="display: none;">
+                                            <input type="hidden" id="photoPreviewData" name="photoPreview">
+                                        </div>
+                                        <div class="text-center mt-3" id="photoPreview" style="display: none;">
+                                            <img src="" alt="Preview" class="img-thumbnail photo-preview">
+                                            <button type="button" class="btn btn-sm btn-outline-danger mt-2"
+                                                onclick="removePhoto()">
+                                                <i class="fas fa-times me-1"></i> Remove Photo
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                        <button type="reset" class="btn btn-outline-secondary me-md-2">
+                                            <i class="fas fa-undo me-1"></i> Reset Form
+                                        </button>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save me-1"></i> Save Student
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <!-- Quick Stats -->
+                        <div class="card shadow mb-4">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-chart-bar me-2"></i>Quick Stats</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-6 mb-3">
+                                        <div class="text-primary fw-bold fs-4" id="totalStudentsCount">0</div>
+                                        <small class="text-muted">Total Students</small>
+                                    </div>
+                                    <div class="col-6 mb-3">
+                                        <div class="text-success fw-bold fs-4" id="activeStudentsCount">0</div>
+                                        <small class="text-muted">Active Students</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Tips -->
+                        <div class="card shadow">
+                            <div class="card-header">
+                                <h5 class="card-title mb-0"><i class="fas fa-lightbulb me-2"></i>Form Tips</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <h6><i class="fas fa-info-circle me-2"></i>Required Fields</h6>
+                                    <small>Fields marked with <span class="text-danger">*</span> are mandatory.</small>
+                                </div>
+                                <div class="alert alert-warning">
+                                    <h6><i class="fas fa-exclamation-triangle me-2"></i>Photo Guidelines</h6>
+                                    <small>• Clear face photo recommended<br>• Max file size: 5MB<br>• Supported
+                                        formats: JPG, PNG, GIF</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/students.js"></script>
+    
+    <script>
+        // Photo upload functionality
+        function removePhoto() {
+            document.getElementById('photoPreview').style.display = 'none';
+            document.getElementById('uploadArea').style.display = 'block';
+            document.getElementById('photo').value = '';
+            document.getElementById('photoPreviewData').value = '';
+        }
+
+        // Handle image upload
+        async function handleImageUpload(file) {
+            try {
+                const compressedBlob = await AIMSUtils.compressImage(file);
+                const reader = new FileReader();
+                
+                reader.onload = (e) => {
+                    const preview = document.getElementById('photoPreview');
+                    const uploadArea = document.getElementById('uploadArea');
+                    const hiddenInput = document.getElementById('photoPreviewData');
+                    
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    uploadArea.style.display = 'none';
+                    
+                    if (hiddenInput) {
+                        hiddenInput.value = e.target.result;
+                    }
+                };
+                
+                reader.readAsDataURL(compressedBlob);
+                
+            } catch (error) {
+                console.error('Error processing image:', error);
+                AIMSUtils.showNotification('Error processing image. Please try another file.', 'error');
+            }
+        }
+
+        // Initialize form when page loads - FIXED VERSION
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📝 Initializing Add Student form...');
+            
+            // Generate class options
+            const classSelect = document.getElementById('class');
+            const classes = AIMSUtils.generateClassOptions();
+            classSelect.innerHTML = '<option value="">Select Class</option>' + 
+                classes.map(cls => `<option value="${cls}">${cls}</option>`).join('');
+
+            // Update stats
+            const students = AIMSDB.getStudents();
+            document.getElementById('totalStudentsCount').textContent = students.length;
+            document.getElementById('activeStudentsCount').textContent = students.length;
+
+            // Setup photo upload
+            const photoInput = document.getElementById('photo');
+            const uploadArea = document.getElementById('uploadArea');
+
+            if (photoInput && uploadArea) {
+                // Drag and drop
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.add('dragover');
+                });
+
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.classList.remove('dragover');
+                });
+
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.classList.remove('dragover');
+                    const file = e.dataTransfer.files[0];
+                    if (file && file.type.startsWith('image/')) {
+                        handleImageUpload(file);
+                    }
+                });
+
+                // File input change
+                photoInput.addEventListener('change', (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        handleImageUpload(file);
+                    }
+                });
+
+                // Click to upload
+                uploadArea.addEventListener('click', () => {
+                    photoInput.click();
+                });
+            }
+
+            // Setup form submission - FIXED
+            const form = document.getElementById('studentForm');
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    console.log('📤 Form submission started...');
+                    
+                    const formData = new FormData(form);
+                    const studentData = {
+                        name: (formData.get('name') || '').trim(),
+                        fatherName: (formData.get('fatherName') || '').trim(),
+                        class: formData.get('class'),
+                        monthlyFee: parseFloat(formData.get('monthlyFee')) || 0,
+                        address: (formData.get('address') || '').trim(),
+                        phone: (formData.get('phone') || '').trim(),
+                        email: (formData.get('email') || '').trim(),
+                        dateOfBirth: formData.get('dateOfBirth'),
+                        gender: formData.get('gender'),
+                        photo: document.getElementById('photoPreviewData')?.value || ''
+                    };
+
+                    console.log('📋 Student data:', studentData);
+
+                    // Validate student data
+                    const validation = AIMSDB.validateStudentData(studentData);
+                    if (!validation.isValid) {
+                        AIMSUtils.showNotification(validation.errors[0], 'error');
+                        return;
+                    }
+
+                    // Show loading
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.innerHTML = '<span class="loading-spinner"></span> Adding Student...';
+                    submitBtn.disabled = true;
+
+                    try {
+                        // Add student to database
+                        const newStudent = AIMSDB.addStudent(studentData);
+                        
+                        if (newStudent) {
+                            AIMSUtils.showNotification(`Student ${newStudent.name} added successfully! ID: ${newStudent.id}`, 'success');
+                            
+                            // Reset form
+                            form.reset();
+                            if (document.getElementById('photoPreview')) {
+                                document.getElementById('photoPreview').style.display = 'none';
+                            }
+                            if (document.getElementById('uploadArea')) {
+                                document.getElementById('uploadArea').style.display = 'block';
+                            }
+                            
+                            // Update stats
+                            const updatedStudents = AIMSDB.getStudents();
+                            document.getElementById('totalStudentsCount').textContent = updatedStudents.length;
+                            document.getElementById('activeStudentsCount').textContent = updatedStudents.length;
+                            
+                            console.log('✅ Student added successfully:', newStudent);
+                            
+                            // Optional: Redirect after delay
+                            setTimeout(() => {
+                                window.location.href = 'view-students.html';
+                            }, 2000);
+                        } else {
+                            throw new Error('Failed to add student to database');
+                        }
+                        
+                    } catch (error) {
+                        console.error('❌ Error adding student:', error);
+                        AIMSUtils.showNotification('Error adding student. Please try again.', 'error');
+                    } finally {
+                        // Reset button
+                        submitBtn.innerHTML = originalText;
+                        submitBtn.disabled = false;
+                    }
+                });
+            }
+
+            console.log('✅ Add Student form initialized successfully');
+        });
+    </script>
+    <script src="js/pwa.js"></script>
+</body>
+
+</html>

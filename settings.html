@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIMS - Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- Favicon & Icons -->
+<link rel="icon" type="image/x-icon" href="images/favicon.ico">
+<link rel="apple-touch-icon" href="images/icon-192x192.png">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Theme Color -->
+<meta name="theme-color" content="#4e73df">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="AIMS">
+
+<!-- Viewport for Mobile -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap"></i> AIMS
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><i class="fas fa-home"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="add-student.html"><i class="fas fa-user-plus"></i> Add Student</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="view-students.html"><i class="fas fa-users"></i> View Students</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user-circle"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
+                <div class="position-sticky pt-3">
+                    <ul class="nav flex-column">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                <i class="fas fa-tachometer-alt"></i> Dashboard
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="add-student.html">
+                                <i class="fas fa-user-plus"></i> Add Student
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="view-students.html">
+                                <i class="fas fa-users"></i> View Students
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="student-report.html">
+                                <i class="fas fa-chart-bar"></i> Student Reports
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="finance.html">
+                                <i class="fas fa-money-bill-wave"></i> School Finance
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="upload-excel.html">
+                                <i class="fas fa-upload"></i> Upload Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="generate-excel.html">
+                                <i class="fas fa-download"></i> Generate Excel
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="settings.html">
+                                <i class="fas fa-cog"></i> Settings
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2"><i class="fas fa-cog"></i> Settings</h1>
+                    <div class="btn-toolbar mb-2 mb-md-0">
+                        <span class="text-muted last-saved-time"></span>
+                    </div>
+                </div>
+
+                <!-- Settings Tabs -->
+                <ul class="nav nav-tabs mb-4" id="settingsTabs" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="general-tab" data-bs-toggle="tab" data-bs-target="#general" type="button">
+                            <i class="fas fa-school me-2"></i>General
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="fees-tab" data-bs-toggle="tab" data-bs-target="#fees" type="button">
+                            <i class="fas fa-money-bill me-2"></i>Fee Settings
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="backup-tab" data-bs-toggle="tab" data-bs-target="#backup" type="button">
+                            <i class="fas fa-database me-2"></i>Backup & Restore
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button">
+                            <i class="fas fa-users me-2"></i>User Management
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="system-tab" data-bs-toggle="tab" data-bs-target="#system" type="button">
+                            <i class="fas fa-info-circle me-2"></i>System Info
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="settingsTabsContent">
+                    <!-- General Settings -->
+                    <div class="tab-pane fade show active" id="general" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-school me-2"></i>School Information</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="schoolSettingsForm">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">School Name</label>
+                                                    <input type="text" class="form-control" id="schoolName" 
+                                                           placeholder="Enter school name" required>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Academic Year</label>
+                                                    <input type="number" class="form-control" id="academicYear" 
+                                                           min="2000" max="2030" required>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Currency</label>
+                                                    <select class="form-select" id="currency" required>
+                                                        <option value="₹">Indian Rupee (₹)</option>
+                                                        <option value="$">US Dollar ($)</option>
+                                                        <option value="€">Euro (€)</option>
+                                                        <option value="£">British Pound (£)</option>
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-6 mb-3">
+                                                    <label class="form-label">Date Format</label>
+                                                    <select class="form-select" id="dateFormat" required>
+                                                        <option value="DD/MM/YYYY">DD/MM/YYYY</option>
+                                                        <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                                        <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">School Address</label>
+                                                <textarea class="form-control" id="schoolAddress" rows="3" 
+                                                          placeholder="Enter school address"></textarea>
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Contact Email</label>
+                                                <input type="email" class="form-control" id="contactEmail" 
+                                                       placeholder="Enter contact email">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" id="phoneNumber" 
+                                                       placeholder="Enter phone number">
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Settings
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-bell me-2"></i>Notifications</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="feeReminders">
+                                            <label class="form-check-label" for="feeReminders">Fee Payment Reminders</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="lowBalanceAlerts">
+                                            <label class="form-check-label" for="lowBalanceAlerts">Low Balance Alerts</label>
+                                        </div>
+                                        <div class="form-check form-switch mb-3">
+                                            <input class="form-check-input" type="checkbox" id="backupReminders">
+                                            <label class="form-check-label" for="backupReminders">Backup Reminders</label>
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Reminder Days</label>
+                                            <input type="number" class="form-control" id="reminderDays" min="1" max="30" value="7">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fee Settings -->
+                    <div class="tab-pane fade" id="fees" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-money-bill-wave me-2"></i>Fee Structure</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="feeSettingsForm">
+                                            <div class="mb-3">
+                                                <label class="form-label">Default Monthly Fee</label>
+                                                <input type="number" class="form-control" id="defaultMonthlyFee" 
+                                                       min="0" step="0.01" placeholder="Enter default fee">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Late Fee Penalty (%)</label>
+                                                <input type="number" class="form-control" id="lateFeePenalty" 
+                                                       min="0" max="50" step="0.1" value="5">
+                                            </div>
+                                            <div class="mb-3">
+                                                <label class="form-label">Due Date (Day of Month)</label>
+                                                <input type="number" class="form-control" id="feeDueDate" 
+                                                       min="1" max="31" value="10">
+                                            </div>
+                                            <button type="submit" class="btn btn-primary">
+                                                <i class="fas fa-save me-2"></i>Save Fee Settings
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-receipt me-2"></i>Fee Categories</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div id="feeCategoriesList">
+                                            <!-- Fee categories will be loaded here -->
+                                        </div>
+                                        <form id="addFeeCategoryForm" class="mt-3">
+                                            <div class="input-group">
+                                                <input type="text" class="form-control" placeholder="New category name">
+                                                <button class="btn btn-outline-primary" type="submit">Add</button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Backup & Restore -->
+                    <div class="tab-pane fade" id="backup" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-download me-2"></i>Backup Data</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="text-muted">Create a backup of all your school data.</p>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-primary" id="createBackupBtn">
+                                                <i class="fas fa-database me-2"></i>Create Backup
+                                            </button>
+                                            <button class="btn btn-outline-primary" id="exportDataBtn">
+                                                <i class="fas fa-file-export me-2"></i>Export as JSON
+                                            </button>
+                                        </div>
+                                        <div class="mt-4">
+                                            <h6>Recent Backups</h6>
+                                            <div id="backupsList" class="mt-2">
+                                                <!-- Backups will be listed here -->
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-upload me-2"></i>Restore Data</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <p class="text-muted">Restore data from a previous backup.</p>
+                                        <div class="mb-3">
+                                            <label class="form-label">Select Backup File</label>
+                                            <input type="file" class="form-control" id="restoreFile" accept=".json">
+                                        </div>
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-warning" id="restoreDataBtn" disabled>
+                                                <i class="fas fa-undo me-2"></i>Restore Data
+                                            </button>
+                                        </div>
+                                        <div class="alert alert-warning mt-3">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            <strong>Warning:</strong> Restoring data will overwrite all current data.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- User Management -->
+                    <div class="tab-pane fade" id="users" role="tabpanel">
+                        <div class="card shadow mb-4">
+                            <div class="card-header d-flex justify-content-between align-items-center">
+                                <h5 class="card-title mb-0"><i class="fas fa-users me-2"></i>User Accounts</h5>
+                                <button class="btn btn-primary btn-sm" id="addUserBtn">
+                                    <i class="fas fa-user-plus me-2"></i>Add User
+                                </button>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                            <tr>
+                                                <th>Name</th>
+                                                <th>Username</th>
+                                                <th>Role</th>
+                                                <th>Last Login</th>
+                                                <th>Status</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="usersTableBody">
+                                            <!-- Users will be loaded here -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Info -->
+                    <div class="tab-pane fade" id="system" role="tabpanel">
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-info-circle me-2"></i>System Information</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="system-info">
+                                            <div class="info-item">
+                                                <span class="info-label">AIMS Version:</span>
+                                                <span class="info-value" id="systemVersion">1.0.0</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Database Size:</span>
+                                                <span class="info-value" id="databaseSize">0 KB</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Total Students:</span>
+                                                <span class="info-value" id="systemTotalStudents">0</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Total Users:</span>
+                                                <span class="info-value" id="systemTotalUsers">0</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Last Backup:</span>
+                                                <span class="info-value" id="lastBackupTime">Never</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Browser:</span>
+                                                <span class="info-value" id="browserInfo">Unknown</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="card shadow mb-4">
+                                    <div class="card-header">
+                                        <h5 class="card-title mb-0"><i class="fas fa-tools me-2"></i>Maintenance</h5>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="d-grid gap-2">
+                                            <button class="btn btn-outline-warning" id="clearCacheBtn">
+                                                <i class="fas fa-broom me-2"></i>Clear Cache
+                                            </button>
+                                            <button class="btn btn-outline-danger" id="resetDataBtn">
+                                                <i class="fas fa-trash me-2"></i>Reset All Data
+                                            </button>
+                                        </div>
+                                        <div class="alert alert-danger mt-3">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            <strong>Danger Zone:</strong> These actions cannot be undone.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/settings.js"></script>
+    <script src="js/pwa.js"></script>
+</body>
+</html>
